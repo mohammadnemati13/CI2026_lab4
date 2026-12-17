@@ -12,7 +12,7 @@ The board has rectangular pieces and some empty cells. In one move, one piece sl
 
 - State: the top-left corner of every piece. Names and sizes never change, so they are stored in the problem, not in the state.
 - `get_moves` tries the four directions for every piece and keeps a move when all the new cells are empty or belong to the same piece.
-- `key`: when two pieces of the same size swap places, the board looks the same. The key stores the size and position of each piece, sorted, instead of its name, so the search never visits the same board twice. Only A keeps its own place.
+- `key`: when two pieces of the same size swap places, the board looks the same. The key stores the size and position of each piece, sorted, instead of its name, so the search recognises a board it has already seen even when the names are different. Only A keeps its own place.
 - BFS: every move costs 1, so the first path BFS finds to the goal is the shortest one.
 - A*: priority is the number of moves so far plus the distance of A from the exit (rows down plus columns to the side). A moves by at most one cell per move, so this guess never overestimates and A* also finds the shortest path.
 
